@@ -1,7 +1,7 @@
 # Evolute Card
 
 [![hacs_badge](https://img.shields.io/badge/HACS-Dashboard-blue.svg)](https://github.com/hacs/integration)
-[![HA Version](https://img.shields.io/badge/Home%20Assistant-2024.1%2B-blue.svg)](https://www.home-assistant.io/)
+[![HA Version](https://img.shields.io/badge/Home%20Assistant-2024.3%2B-blue.svg)](https://www.home-assistant.io/)
 
 Универсальная Lovelace-карточка для интеграции
 **[evolute-ha](https://github.com/Tamahome-M/evolute-ha)** (Evolute / evassist).
@@ -11,7 +11,7 @@
 `translation_key`, поэтому работает на любой машине и в любой локали — править
 `entity_id` руками не нужно.
 
-> ⚠️ **Требуется интеграция [evolute-ha](https://github.com/Tamahome-M/evolute-ha) версии 1.2.21.**
+> ⚠️ **Требуется интеграция [evolute-ha](https://github.com/Tamahome-M/evolute-ha) версии 1.2.22.**
 > Без неё карточке нечего показывать — сущности автомобиля создаёт именно интеграция.
 
 ## Скриншот
@@ -49,7 +49,7 @@
 
 ## Ручная установка без HACS
 
-1. Скачайте [evolute-card.js из релиза v1.2.21](https://raw.githubusercontent.com/Tamahome-M/evolute-card/v1.2.21/dist/evolute-card.js).
+1. Скачайте [evolute-card.js из релиза v1.2.22](https://raw.githubusercontent.com/Tamahome-M/evolute-card/v1.2.22/dist/evolute-card.js).
    В архиве репозитория он лежит в `dist/evolute-card.js`.
 2. Сохраните файл в папку `www` рядом с `configuration.yaml`.
    Для Home Assistant OS полный путь — `/config/www/evolute-card.js`.
@@ -81,7 +81,7 @@ lovelace:
 `lovelace.reload_resources` или перезапустите HA.
 
 Обновите страницу браузера (Ctrl+F5). При обновлении карточки замените файл и при
-необходимости измените URL существующего ресурса, например на `/local/evolute-card.js?v=1.2.21`.
+необходимости измените URL существующего ресурса, например на `/local/evolute-card.js?v=1.2.22`.
 
 ## Использование
 
@@ -126,8 +126,8 @@ device: abcd1234...   # device_id — только если у вас неско
 
 ## Требования
 
-- Интеграция **[evolute-ha](https://github.com/Tamahome-M/evolute-ha)** 1.2.21.
-- Home Assistant 2024.1 или новее.
+- Интеграция **[evolute-ha](https://github.com/Tamahome-M/evolute-ha)** 1.2.22.
+- Home Assistant 2024.3.0 или новее.
 
 ## Лицензия
 
@@ -139,4 +139,4 @@ MIT
 
 CI также проверяет карточку в Chromium на ширинах 520 и 360 px: раскладку, замену индикатора разъёма, статусы команд и единственный вызов службы при нажатии. Снимки сохраняются в артефактах. Рендер значков HA заменён в этих снимках, их размеры сохранены.
 
-Карточка и интеграция выпускаются вместе как **v1.2.21**. Обновите оба компонента через HACS, перезапустите HA после обновления интеграции и обновите страницу браузера.
+Карточка и интеграция выпускаются вместе как **v1.2.22**. Обновите оба компонента через HACS, перезапустите HA после обновления интеграции и обновите страницу браузера.
