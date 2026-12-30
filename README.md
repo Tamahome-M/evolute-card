@@ -43,19 +43,75 @@
 2. URL: `https://github.com/Tamahome-M/evolute-card`, категория **Dashboard**.
 3. Найдите «Evolute Card», нажмите **Download**, обновите страницу (Ctrl+F5).
 
-HACS сам добавит ресурс. Если добавляете `.js` вручную (без HACS):
-**Настройки → Панели → ⋮ → Ресурсы →** добавить
-`/hacsfiles/evolute-card/evolute-card.js` как **JavaScript-модуль**.
+Проверьте [ресурсы панели](https://my.home-assistant.io/redirect/lovelace_resources/).
+Если там уже есть `/hacsfiles/evolute-card/evolute-card.js` (возможно, с параметром версии),
+переходите к [использованию](#использование). Если записи нет, добавьте этот URL
+с типом **Модуль JavaScript** и обновите страницу.
+
+## Ручная установка без HACS
+
+1. Скачайте [evolute-card.js из релиза v1.2.21](https://raw.githubusercontent.com/Tamahome-M/evolute-card/v1.2.21/dist/evolute-card.js).
+   В архиве репозитория он лежит в `dist/evolute-card.js`.
+2. Сохраните файл в папку `www` рядом с `configuration.yaml`.
+   Для Home Assistant OS полный путь — `/config/www/evolute-card.js`.
+   Если вы только что создали папку `www`, перезапустите Home Assistant.
+3. Откройте `/local/evolute-card.js` на своём сервере Home Assistant.
+   Должен открыться код JavaScript. Если видите ошибку 404, проверьте путь и имя файла.
+
+### Регистрация ресурса
+
+Выберите один способ. Даже для панели в YAML ресурсами по умолчанию управляет интерфейс HA.
+
+**Через интерфейс.** Откройте **Настройки → Панели → ⋮ → [Ресурсы](https://my.home-assistant.io/redirect/lovelace_resources/) → Добавить ресурс**.
+Укажите URL `/local/evolute-card.js`, выберите **Модуль JavaScript** и нажмите **Создать**.
+
+**Через YAML.** Если вы управляете ресурсами в YAML, добавьте запись в существующий список
+`lovelace.resources` в `configuration.yaml`. Начиная с HA 2026.2 способ загрузки ресурсов
+задаёт параметр `resource_mode`.
+
+```yaml
+lovelace:
+  resource_mode: yaml
+  resources:
+    - url: /local/evolute-card.js
+      type: module
+```
+
+В HA до 2026.2 с уже настроенным `mode: yaml` в разделе `lovelace` добавьте только запись
+в `resources`. Сохраните прежний режим. После изменения списка выполните действие
+`lovelace.reload_resources` или перезапустите HA.
+
+Обновите страницу браузера (Ctrl+F5). При обновлении карточки замените файл и при
+необходимости измените URL существующего ресурса, например на `/local/evolute-card.js?v=1.2.21`.
 
 ## Использование
 
-Минимально — карточка сама найдёт машину:
+### В редакторе одной карточки
+
+В режиме редактирования панели выберите **Добавить карточку → Ручная настройка**
+и вставьте одну строку. Карточка сама найдёт автомобиль.
 
 ```yaml
 type: custom:evolute-card
 ```
 
-Со всеми опциями:
+### В YAML панели
+
+В файле панели, например `lovelace.yaml`, поле `cards` содержит **список**.
+Дефис перед `type` обязателен даже для одной карточки.
+
+```yaml
+views:
+  - title: Автомобиль
+    icon: mdi:car
+    cards:
+      - type: custom:evolute-card
+```
+
+Если в файле уже есть `views:`, добавьте в этот список только блок с `- title: Автомобиль`.
+Для существующей вкладки добавьте в её список `cards:` только строку `- type: custom:evolute-card`.
+
+### Параметры карточки
 
 ```yaml
 type: custom:evolute-card
